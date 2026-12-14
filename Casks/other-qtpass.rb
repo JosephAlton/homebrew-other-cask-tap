@@ -1,4 +1,4 @@
-cask "qtpass" do
+cask "other-qtpass" do
   version "1.7.0"
   sha256 :no_check
 
