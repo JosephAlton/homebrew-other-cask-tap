@@ -15,8 +15,8 @@ cask "qtpass" do
 #   disable! date: "2026-09-01", because: :fails_gatekeeper_check
 
   depends_on macos: :monterey
-  depends_on "gnupg"
-  depends_on "pinentry-mac"
+  depends_on formula: "gnupg"
+  depends_on formula: "pinentry-mac"
 
 
   app "QtPass.app"
