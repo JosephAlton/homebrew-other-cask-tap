@@ -1,5 +1,5 @@
 cask "other-qtpass" do
-  version "1.7.0"
+  version "1.8.5"
   sha256 :no_check
 
   url "https://github.com/IJHack/qtpass/releases/download/v#{version}/qtpass-#{version}.dmg"
