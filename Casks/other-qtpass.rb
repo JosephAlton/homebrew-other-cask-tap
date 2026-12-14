@@ -40,7 +40,5 @@ cask "other-qtpass" do
     Restarting the agent clears its cached passphrases.
 
     If QtPass cannot find gpg, set its path under Configuration > Programs.
-
-    My experience shows this works well with `gopass` if you prefer that to `pass`.
   EOS
 end
