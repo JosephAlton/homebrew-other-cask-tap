@@ -39,6 +39,11 @@ This tap, is meant to store software, where there is a degree of trust, but it h
 
 Each cask’s `.rb` file shows the download URL. Judge that source the same way you would if you fetched the app yourself.
 
+App-bundle casks automatically remove the macOS quarantine attribute recursively
+after installation, bypassing quarantine-triggered Gatekeeper checks. This does
+not verify the software or make it signed or notarized. Package-based casks do
+not perform this step.
+
 # Notes to be aware
 
 Casks here skip SHA-256 verification (`sha256 :no_check`) so auto-updates via livecheck stay cheap. Official Homebrew generally requires a checksum. This is intentional, not an omission.

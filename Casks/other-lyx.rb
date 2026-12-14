@@ -28,6 +28,11 @@ cask "other-lyx" do
   binary "#{appdir}/LyX.app/Contents/MacOS/maxima", target: "lyx-maxima"
   binary "#{appdir}/LyX.app/Contents/MacOS/tex2lyx"
 
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-dr", "com.apple.quarantine", "#{appdir}/LyX.app"]
+  end
+
   zap trash: [
     "~/Library/Application Support/LyX-#{version.major_minor}",
     "~/Library/Caches/com.apple.python/Applications/LyX.app",

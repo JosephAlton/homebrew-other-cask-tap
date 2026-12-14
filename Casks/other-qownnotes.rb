@@ -20,6 +20,11 @@ cask "other-qownnotes" do
 
   app "QOwnNotes.app"
 
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-dr", "com.apple.quarantine", "#{appdir}/QOwnNotes.app"]
+  end
+
   zap trash: [
     "~/Library/Preferences/com.pbe.QOwnNotes.plist",
     "~/Library/Saved Application State/com.PBE.QOwnNotes.savedState",

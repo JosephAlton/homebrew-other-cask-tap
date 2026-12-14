@@ -17,6 +17,11 @@ cask "other-okular" do
 
   app "okular.app"
 
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-dr", "com.apple.quarantine", "#{appdir}/okular.app"]
+  end
+
   zap trash: [
     "~/Library/Application Support/okular",
     "~/Library/Preferences/org.kde.okular.plist",

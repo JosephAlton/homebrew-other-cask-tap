@@ -21,6 +21,11 @@ cask "other-qtpass" do
 
   app "QtPass.app"
 
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-dr", "com.apple.quarantine", "#{appdir}/QtPass.app"]
+  end
+
   zap trash: [
     "~/Library/Preferences/org.ijhack.QtPass.plist",
     "~/Library/Saved Application State/org.qtpass.savedState",

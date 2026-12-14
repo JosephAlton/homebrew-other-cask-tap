@@ -20,6 +20,11 @@ cask "other-mark-text" do
 
   app "MarkText.app"
 
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-dr", "com.apple.quarantine", "#{appdir}/MarkText.app"]
+  end
+
   zap trash: [
     "~/Library/Application Support/marktext",
     "~/Library/Logs/marktext",
