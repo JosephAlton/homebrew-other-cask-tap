@@ -5,7 +5,7 @@ cask "other-wine-stable" do
   # Current winehq packages are deprecated and these are packages from
   # the new maintainers that will eventually be pushed to Winehq.
   # See https://www.winehq.org/pipermail/wine-devel/2021-July/191504.html
-  url "https://github.com/Gcenx/macOS_Wine_builds/releases/download/#{version}/wine-stable-#{version}-osx64.tar.xz",
+  url "https://github.com/Gcenx/macOS_Wine_builds/releases/download/#{version}/wine-stable-#{version}-macos-x64.tar.xz",
       verified: "github.com/Gcenx/macOS_Wine_builds/"
   name "WineHQ-stable"
   desc "Compatibility layer to run Windows applications"
@@ -17,7 +17,7 @@ cask "other-wine-stable" do
     url :url
     regex(/^v?(\d+(?:[._-]\d+)+)$/i)
     strategy :github_releases do |json, regex|
-      file_regex = /^wine[._-]stable[._-].*?$/i
+      file_regex = /^wine[._-]stable[._-].*?[._-]macos[._-]x64\.tar\.xz$/i
 
       json.map do |release|
         next if release["draft"] || release["prerelease"]
