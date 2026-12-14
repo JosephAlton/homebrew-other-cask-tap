@@ -25,4 +25,15 @@ cask "qtpass" do
     "~/Library/Preferences/org.ijhack.QtPass.plist",
     "~/Library/Saved Application State/org.qtpass.savedState",
   ]
+
+  caveats <<~EOS
+    To enable graphical GnuPG passphrase prompts, configure pinentry-mac:
+      https://qtpass.org/macos
+
+    Check for an existing pinentry-program setting before changing it.
+    This setting affects all applications using the same GnuPG agent.
+    Restarting the agent clears its cached passphrases.
+
+    If QtPass cannot find gpg, set its path under Configuration > Programs.
+  EOS
 end
