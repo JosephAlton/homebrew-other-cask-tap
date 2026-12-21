@@ -17,9 +17,10 @@ cask "other-okular" do
 
   app "okular.app"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/okular.app"]
+  postflight_steps do
+    on_macos do
+      run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/okular.app"]
+    end
   end
 
   zap trash: [

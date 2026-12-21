@@ -20,9 +20,10 @@ cask "other-platypus" do
 
   app "Platypus.app"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Platypus.app"]
+  postflight_steps do
+    on_macos do
+      run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/Platypus.app"]
+    end
   end
 
   zap trash: [

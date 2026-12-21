@@ -20,9 +20,10 @@ cask "other-qownnotes" do
 
   app "QOwnNotes.app"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/QOwnNotes.app"]
+  postflight_steps do
+    on_macos do
+      run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/QOwnNotes.app"]
+    end
   end
 
   zap trash: [

@@ -17,9 +17,10 @@ cask "other-dupeguru" do
 
   app "dupeguru.app"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/dupeguru.app"]
+  postflight_steps do
+    on_macos do
+      run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/dupeguru.app"]
+    end
   end
 
   zap trash: [

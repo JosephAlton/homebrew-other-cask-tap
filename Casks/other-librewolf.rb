@@ -38,9 +38,10 @@ cask "other-librewolf" do
     end
 
     # Added to bypass Gatekeeper
-    postflight do
-      system_command "/usr/bin/xattr",
-                     args: ["-dr", "com.apple.quarantine", "#{appdir}/LibreWolf.app"]
+    postflight_steps do
+      on_macos do
+        run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/LibreWolf.app"]
+      end
     end
 
     zap trash: [

@@ -21,9 +21,10 @@ cask "other-qtpass" do
 
   app "QtPass.app"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/QtPass.app"]
+  postflight_steps do
+    on_macos do
+      run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/QtPass.app"]
+    end
   end
 
   zap trash: [

@@ -21,9 +21,12 @@ cask "other-texstudio" do
 
   app "texstudio-#{version}-osx#{arch}.app"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/texstudio-#{version}-osx#{arch}.app"]
+  postflight_steps do
+    on_macos do
+      run "/usr/bin/xattr", args: [
+        "-dr", "com.apple.quarantine", "{{appdir}}/texstudio-{{version}}-osx{{arch}}.app"
+      ]
+    end
   end
 
   zap trash: [

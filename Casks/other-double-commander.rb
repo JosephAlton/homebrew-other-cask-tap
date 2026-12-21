@@ -24,9 +24,12 @@ cask "other-double-commander" do
 
   app "Double Commander.app"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Double Commander.app"]
+  postflight_steps do
+    on_macos do
+      run "/usr/bin/xattr", args: [
+        "-dr", "com.apple.quarantine", "{{appdir}}/Double Commander.app"
+      ]
+    end
   end
 
   zap trash: "~/Library/Caches/doublecmd"
