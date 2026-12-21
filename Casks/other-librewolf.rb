@@ -30,10 +30,10 @@ cask "other-librewolf" do
   shimscript = "#{staged_path}/librewolf.wrapper.sh"
   binary shimscript, target: "librewolf"
 
-  preflight do
-    File.write shimscript, <<~EOS
+  preflight_steps do
+    write_file "librewolf.wrapper.sh", <<~EOS
       #!/bin/sh
-      exec '#{appdir}/LibreWolf.app/Contents/MacOS/librewolf' "$@"
+      exec '{{appdir}}/LibreWolf.app/Contents/MacOS/librewolf' "$@"
     EOS
   end
 
