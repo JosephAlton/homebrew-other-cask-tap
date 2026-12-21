@@ -1,5 +1,5 @@
 cask "other-epubor-ultimate" do
-#   version "3.0.16.581" # installing cask works, but a process seems to remain running, for now, just cancel the terminal process once you are confident it is installed.
+  #   version "3.0.16.581" # installing cask works, but a process seems to remain running, for now, just cancel the terminal process once you are confident it is installed.
   version :latest
   sha256 :no_check
 
@@ -13,7 +13,9 @@ cask "other-epubor-ultimate" do
     regex(/Version:\s*v?(\d+(?:\.\d+)+).*?#os_Mac/i)
   end
 
-#   disable! date: "2026-09-01", because: :fails_gatekeeper_check
+  #   disable! date: "2026-09-01", because: :fails_gatekeeper_check
+
+  depends_on :macos
 
   pkg "Ultimate.pkg"
 

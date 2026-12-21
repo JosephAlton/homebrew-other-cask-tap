@@ -1,7 +1,8 @@
 cask "other-platypus" do
   version "5.5.0"
   sha256 :no_check
-#   "2fad132e717e6543b41e5e7aeb357e8846baf8c9f3b3cb2919dc0f5eec3de415"
+
+  #   "2fad132e717e6543b41e5e7aeb357e8846baf8c9f3b3cb2919dc0f5eec3de415"
 
   url "https://sveinbjorn.org/files/software/platypus/platypus#{version}.zip"
   name "Platypus"
@@ -13,7 +14,7 @@ cask "other-platypus" do
     strategy :sparkle, &:short_version
   end
 
-#   disable! date: "2026-09-01", because: :fails_gatekeeper_check
+  #   disable! date: "2026-09-01", because: :fails_gatekeeper_check
 
   auto_updates true
   depends_on :macos
