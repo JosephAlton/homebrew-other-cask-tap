@@ -31,13 +31,14 @@ cask "other-wine-stable" do
     end
   end
 
-#   disable! date: "2026-09-01", because: :fails_gatekeeper_check
+  #   disable! date: "2026-09-01", because: :fails_gatekeeper_check
 
   conflicts_with cask: [
     "wine@devel",
     "wine@staging",
   ]
   depends_on cask: "other-gstreamer-runtime"
+  depends_on :macos
 
   app "Wine Stable.app"
   binary "#{appdir}/Wine Stable.app/Contents/Resources/start/bin/appdb"

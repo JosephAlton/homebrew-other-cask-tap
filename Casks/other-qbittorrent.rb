@@ -2,22 +2,23 @@ cask "other-qbittorrent" do
   version "5.2.3"
   sha256 :no_check
 
-  livecheck do
-    url "https://sourceforge.net/projects/qbittorrent/rss?path=/qbittorrent-mac"
-    regex(%r{url=.*?/qbittorrent[._-]v?(\d+(?:\.\d+)+)\.dmg}i)
-  end
-
   url "https://downloads.sourceforge.net/qbittorrent/qbittorrent-mac/qbittorrent-#{version}/qbittorrent-#{version}.dmg",
       verified: "downloads.sourceforge.net/qbittorrent/qbittorrent-mac/"
   name "qBittorrent"
   desc "Peer to peer Bitorrent client"
   homepage "https://www.qbittorrent.org/"
 
-#   disable! date: "2026-09-01", because: :fails_gatekeeper_check
+  livecheck do
+    url "https://sourceforge.net/projects/qbittorrent/rss?path=/qbittorrent-mac"
+    regex(%r{url=.*?/qbittorrent[._-]v?(\d+(?:\.\d+)+)\.dmg}i)
+  end
+
+  #   disable! date: "2026-09-01", because: :fails_gatekeeper_check
 
   conflicts_with cask: "qbittorrent@lt20"
-
   # Renamed for consistency: app name is different in the Finder and in a shell.
+  depends_on :macos
+
   app "qbittorrent.app", target: "qBittorrent.app"
 
   postflight_steps do

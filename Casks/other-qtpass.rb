@@ -12,12 +12,11 @@ cask "other-qtpass" do
     strategy :github_latest
   end
 
-#   disable! date: "2026-09-01", because: :fails_gatekeeper_check
-
-  depends_on macos: :monterey
   depends_on formula: "gnupg"
   depends_on formula: "pinentry-mac"
+  #   disable! date: "2026-09-01", because: :fails_gatekeeper_check
 
+  depends_on macos: :monterey
 
   app "QtPass.app"
 
