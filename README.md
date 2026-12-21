@@ -152,3 +152,19 @@ If you’ve found this tap or my work useful, I’d appreciate your support.
 Contributions/suggestions are welcome. A comment above the Cask .rb file explaining why it is not being added to the main homebrew-cask repository would be useful.
 
 If the cask uses `livecheck`, set `sha256 :no_check`. Weekly auto-updates only bump the version string, so a pinned checksum would break installs after a bump.
+
+## Development checks
+
+With Ruby and Homebrew installed, run the Ruby syntax and Homebrew style checks with:
+
+```bash
+make check
+```
+
+To automatically format the Cask files before running the checks:
+
+```bash
+make fix
+```
+
+Individual checks are also available as `make syntax`, `make lint`, and `make format`.
